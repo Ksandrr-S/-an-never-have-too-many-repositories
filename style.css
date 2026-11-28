@@ -1,6 +1,7 @@
 body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
     text-align: center;
-    font-size: 25px;
+    font-size: 28px;
 }
 
 h1 {
@@ -18,5 +19,5 @@ h3 {
 }
 
 p {
-    font-size: 28px;
+    font-size: 38px;
 }
