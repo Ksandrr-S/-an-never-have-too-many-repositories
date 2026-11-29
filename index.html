@@ -17,14 +17,14 @@
     <img id="myImage" src="IMG_7867.jpeg" alt="Фото" width="300">
     <br>
     <!-- Атрибут py-click связывает клик по кнопке с функцией в Python -->
-    <button py-click="change_image">Сменить фото</button>
+    <button py-click="change_image">Нажми меня</button>
 
     <script type="py">
         from pyscript import document
 
         def change_image(event):
             img = document.querySelector("#myImage")
-            if "photo1.jpg" in img.src:
+            if "IMG_7867.jpeg" in img.src:
                 img.src = "P1010527.JPG"
             else:
                 img.src = "IMG_7867.jpeg"
