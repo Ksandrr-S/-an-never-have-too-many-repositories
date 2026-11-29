@@ -71,38 +71,35 @@
             {"url": "IMG_7421.jpeg", "text": "Мы не мы, если не Ы"}
         ]
         current_index = 0
-        is_animating = False
 
         img = document.querySelector("#gallery-img")
         caption = document.querySelector("#caption")
+        btn = document.querySelector("#next-btn")
 
-        # 3. Возвращаем видимость только когда браузер полностью загрузил новый файл
-        @when("load", "#gallery-img")
-        def on_image_loaded(event):
-            global is_animating
-            img.classList.remove("fade-out")
-            caption.classList.remove("fade-out")
-            is_animating = False
+        # Активируем кнопку сразу после готовности скрипта
+        btn.disabled = False
+        btn.innerText = "Следующее фото"
 
         @when("click", "#next-btn")
         async def next_photo(event):
-            global current_index, is_animating
-            if is_animating:
-                return  # Защита от двойных кликов во время анимации
+            btn.disabled = True
             
-            is_animating = True
-            
-            # Запускаем плавное затухание текущего фото и текста
+            # Плавное скрытие
             img.classList.add("fade-out")
             caption.classList.add("fade-out")
+            await asyncio.sleep(0.3)
             
-            # Ждем 350 мс (ровно столько длится transition в CSS)
-            await asyncio.sleep(0.35)
-            
-            # Меняем источник картинки и текст подписи
+            # Смена фото и текста
+            global current_index
             current_index = (current_index + 1) % len(photos)
-            caption.innerText = photos[current_index]["text"]
             img.src = photos[current_index]["url"]
+            caption.innerText = photos[current_index]["text"]
+            
+            # Небольшая пауза и плавное появление (без зависания на событии load)
+            await asyncio.sleep(0.1)
+            img.classList.remove("fade-out")
+            caption.classList.remove("fade-out")
+            btn.disabled = False
     </script>
     <p style="color: rgb(238, 12, 24);">I love my wife Lika very much!</p>
 </body>
