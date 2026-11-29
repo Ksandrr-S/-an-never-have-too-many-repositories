@@ -4,8 +4,45 @@
     <meta charset="UTF-8">
     <title>My Page</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://pyscript.net" />
-    <script type="module" src="https://pyscript.net"></script>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
+        
+        .gallery-frame {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        /* 1. Настраиваем плавное изменение прозрачности за 0.35 секунды */
+        .gallery-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            opacity: 1;
+            transition: opacity 0.35s ease-in-out;
+        }
+
+        /* 2. Класс для скрытия картинки на время смены */
+        .gallery-frame img.fade-out {
+            opacity: 0;
+        }
+
+        .caption-box {
+            min-height: 48px;
+            margin-bottom: 15px;
+            transition: opacity 0.35s ease-in-out;
+        }
+
+        .caption-box.fade-out {
+            opacity: 0;
+        }
+    </style>
 </head>
 <body>
     <h1>Всем привет!</h1>
@@ -14,20 +51,57 @@
     <h4>Это пробная страничка вэбсайта, посвящённого моей семье.
          Здесь я буду каждый раз по мере обретения опыта всё изменять и улучшать.</h4>
     <h5>Заранее всем спасибо за поддержку, обещаю, что каждому здесь найдётся место!</h5>
-    <img id="myImage" src="IMG_7867.jpeg" alt="Фото" width="300">
-    <br>
-    <!-- Атрибут py-click связывает клик по кнопке с функцией в Python -->
-    <button py-click="change_image">Нажми меня</button>
+    <div class="gallery-frame">
+        <img id="gallery-img" src="IMG_7867.jpeg" alt="Фото галереи">
+    </div>
+
+    <div id="caption" class="caption-box">Горизонтальное фото (16:9)</div>
+
+    <button id="next-btn">Следующее фото</button>
+    <p></p>
 
     <script type="py">
-        from pyscript import document
+        import asyncio
+        from pyscript import document, when
 
-        def change_image(event):
-            img = document.querySelector("#myImage")
-            if "IMG_7867.jpeg" in img.src:
-                img.src = "P1010527.JPG"
-            else:
-                img.src = "IMG_7867.jpeg"
+        photos = [
+            {"url": "IMG_7867.jpeg", "text": "Поколение Next - поколение Best!"},
+            {"url": "P1010527.JPG", "text": "Та самая, единственная"},
+            {"url": "IMG_7867.jpeg", "text": "Квадратное фото (1:1)"}
+        ]
+        current_index = 0
+        is_animating = False
+
+        img = document.querySelector("#gallery-img")
+        caption = document.querySelector("#caption")
+
+        # 3. Возвращаем видимость только когда браузер полностью загрузил новый файл
+        @when("load", "#gallery-img")
+        def on_image_loaded(event):
+            global is_animating
+            img.classList.remove("fade-out")
+            caption.classList.remove("fade-out")
+            is_animating = False
+
+        @when("click", "#next-btn")
+        async def next_photo(event):
+            global current_index, is_animating
+            if is_animating:
+                return  # Защита от двойных кликов во время анимации
+            
+            is_animating = True
+            
+            # Запускаем плавное затухание текущего фото и текста
+            img.classList.add("fade-out")
+            caption.classList.add("fade-out")
+            
+            # Ждем 350 мс (ровно столько длится transition в CSS)
+            await asyncio.sleep(0.35)
+            
+            # Меняем источник картинки и текст подписи
+            current_index = (current_index + 1) % len(photos)
+            caption.innerText = photos[current_index]["text"]
+            img.src = photos[current_index]["url"]
     </script>
     <p style="color: rgb(238, 12, 24);">I love my wife Lika very much!</p>
 </body>
