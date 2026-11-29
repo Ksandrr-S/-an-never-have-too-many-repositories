@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <title>My Page</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://pyscript.net" />
+    <script type="module" src="https://pyscript.net"></script>
 </head>
 <body>
     <h1>Всем привет!</h1>
@@ -12,9 +14,21 @@
     <h4>Это пробная страничка вэбсайта, посвящённого моей семье.
          Здесь я буду каждый раз по мере обретения опыта всё изменять и улучшать.</h4>
     <h5>Заранее всем спасибо за поддержку, обещаю, что каждому здесь найдётся место!</h5>
-    <a href="P1010527.JPG" width="200">
-        <img src="IMG_7867.jpeg" alt="Поколение next - поколение best!" width="300">
-    </a>
-    <p style="color: rgb(29, 55, 199);">I love my wife Lika very much!</p>
+    <img id="myImage" src="IMG_7867.jpeg" alt="Фото" width="300">
+    <br>
+    <!-- Атрибут py-click связывает клик по кнопке с функцией в Python -->
+    <button py-click="change_image">Сменить фото</button>
+
+    <script type="py">
+        from pyscript import document
+
+        def change_image(event):
+            img = document.querySelector("#myImage")
+            if "photo1.jpg" in img.src:
+                img.src = "P1010527.JPG"
+            else:
+                img.src = "IMG_7867.jpeg"
+    </script>
+    <p style="color: rgb(238, 12, 24);">I love my wife Lika very much!</p>
 </body>
 </html>
