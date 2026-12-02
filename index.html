@@ -14,16 +14,19 @@
     <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css" />
     <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
     <style>
-        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
+        body {
+          background-color: #568a67; /* Светло-голубой фон */
+        }
+             { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
         
         .gallery-frame {
-            width: 90%;
-            aspect-ratio: 5 / 8;
-            background-color: #ffffff;
-            border-radius: 45%;
-            overflow: clip;
-            margin-bottom: 25px;
-            box-shadow: 0 8px 34px rgba(255, 255, 255, 0.08);
+            width: 100%;
+            aspect-ratio: 26 / 8;
+            background-color: #568a67;
+            border-radius: 85%;
+            overflow: hidden;
+            margin-bottom: 15px;
+            #box-shadow: 0 38px 34px rgba(206, 241, 4, 0.08);
         }
 
         /* 1. Настраиваем плавное изменение прозрачности за 0.35 секунды */
@@ -63,8 +66,23 @@
         <img id="gallery-img" src="IMG_7867.jpeg" alt="Фото галереи">
     </div>
 
-    <div id="caption" class="caption-box">Горизонтальное фото (16:9)</div>
+    <div id="caption" class="caption-box"></div>
 
+    <style>
+  #next-btn {
+    background-color: #53a4c4; /* Зеленый цвет фона */
+    color: rgb(71, 93, 100);              /* Белый цвет текста */
+    border: none;              /* Убирает стандартную рамку */
+    padding: 10px 20px;        /* Внутренние отступы для красоты */
+    border-radius: 15px;        /* Скругление углов */
+    cursor: pointer;           /* Курсор в виде руки при наведении */
+  }
+
+  /* Изменение цвета при наведении мыши */
+  #next-btn:hover {
+    background-color: #f5dd07;
+  }
+</style>
     <button id="next-btn">Следующее фото</button>
     <p></p>
 
